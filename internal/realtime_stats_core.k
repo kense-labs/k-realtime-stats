@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_stats_core;
 import std;
 
 fn calc_r_factor(rtt_ms: i64, jitter_ms: i64, loss_permille: i64) -> i64 {

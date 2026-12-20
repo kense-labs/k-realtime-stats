@@ -1,6 +1,6 @@
 # k-realtime-stats
 
-K0560 · 实时质量统计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0560 · 实时质量统计 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 实时媒体质量评估（简化 ITU-T E-Model R-Factor）：综合 RTT、抖动与千分比丢包率计算 R 值（0..100）及四级通话质量评级。
 
@@ -11,7 +11,7 @@ K0560 · 实时质量统计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_stats;`：
 
 ```sh
-k add kense-labs/k-realtime-stats --version "^0.1.0"
+k add kense-labs/k-realtime-stats --version "^0.1.1"
 k lock
 k audit
 ```

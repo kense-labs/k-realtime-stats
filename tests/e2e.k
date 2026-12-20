@@ -17,5 +17,13 @@ fn main() {
     // 03: exact R=80 boundary -> grade 3 (eff_lat=20 -> 93 - 0 - 13 = 80 at loss=52)
     let r3 = realtime_stats::report_quality(20, 0, 52);
     assert(r3.ok && r3.r_factor == 80 && r3.grade == 3);
+    // diagnostic coverage
+    assert(realtime_stats::stats_diagnostic(0) == "ok");
+    assert(realtime_stats::stats_diagnostic(1) == "invalid_quality_metrics");
+    assert(realtime_stats::stats_diagnostic(99) == "unknown_stats_error");
+    assert(realtime_stats::stats_diagnostic(-1) == "unknown_stats_error");
+    // edge coverage
+    let r_fair = realtime_stats::report_quality(20, 0, 140);
+    assert(r_fair.ok && r_fair.r_factor == 58 && r_fair.grade == 1);
     print("E2E OK");
 }

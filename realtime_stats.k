@@ -10,13 +10,13 @@ struct QualityReport {
     grade:    i64  = 0,
 }
 
-fn stats_diagnostic(rc: i64) -> const u8[:] {
+inline fn stats_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_quality_metrics"; }
     return "unknown_stats_error";
 }
 
-fn report_quality(rtt_ms: i64, jitter_ms: i64, loss_permille: i64) -> QualityReport {
+inline fn report_quality(rtt_ms: i64, jitter_ms: i64, loss_permille: i64) -> QualityReport {
     if rtt_ms < 0 || jitter_ms < 0 || loss_permille < 0 || loss_permille > 1000 {
         return QualityReport { ok: false, rc: 1, .. };
     }

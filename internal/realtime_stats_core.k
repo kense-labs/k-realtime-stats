@@ -1,7 +1,7 @@
 namespace realtime_stats_core;
 import std;
 
-fn calc_r_factor(rtt_ms: i64, jitter_ms: i64, loss_permille: i64) -> i64 {
+inline fn calc_r_factor(rtt_ms: i64, jitter_ms: i64, loss_permille: i64) -> i64 {
     let eff_lat = rtt_ms / 2 + jitter_ms * 2 + 10;
     var r: i64 = 93;
     if eff_lat > 160 {
